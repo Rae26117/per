@@ -71,7 +71,11 @@ class ZabbixAPI:
         self.auth_token = None
 
     def get_version(self) -> str:
-        return self._call("apiinfo.version", {})
+        saved = self.auth_token
+        self.auth_token = None
+        result = self._call("apiinfo.version", {})
+        self.auth_token = saved
+        return result
 
     # --- 資源撈取 ---
 
