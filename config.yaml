@@ -1,0 +1,44 @@
+zabbix:
+  url: "http://your-zabbix-server/zabbix"   # 修改為你的 Zabbix URL
+  timeout: 30                                 # 請求逾時秒數
+
+  # --- 認證方式二選一 ---
+  # 方式 A：API Token（建議，Zabbix 5.4+）
+  api_token: ""                               # 填入 token 後，下方帳密會被忽略
+
+  # 方式 B：帳號密碼
+  username: "Admin"
+  password: "zabbix"
+
+output:
+  directory: "./reports"                      # 報告輸出目錄
+  json_filename: "zabbix_audit.json"
+  html_filename: "zabbix_audit.html"
+
+analysis:
+  # 命名規則正規表達式（可自訂）
+  naming_patterns:
+    host:
+      - name: "環境前綴"
+        pattern: "^(prod|stg|dev|test|uat)-"
+      - name: "地區前綴"
+        pattern: "^(tw|us|eu|ap)-"
+      - name: "IP 格式"
+        pattern: "^\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}$"
+    trigger:
+      - name: "含嚴重性關鍵字"
+        pattern: "(critical|high|warning|info|disaster)"
+      - name: "標準動詞開頭"
+        pattern: "^(is|are|has|have|no |not )"
+    template:
+      - name: "Template 前綴"
+        pattern: "^Template"
+      - name: "App 分類"
+        pattern: "^(Template App|Template OS|Template DB|Template Net)"
+    tag:
+      common_keys:
+        - "env"
+        - "team"
+        - "service"
+        - "component"
+        - "tier"

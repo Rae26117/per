@@ -1,0 +1,17 @@
+# Reports
+reports/
+*.json
+*.html
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env/
+
+# IDEs
+.vscode/
+.idea/
